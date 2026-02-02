@@ -6,15 +6,15 @@ A professional web-based tuner that detects pitch from microphone input in real-
 
 ## Features
 
-- ✨ Real-time pitch detection with <30ms latency
-- 🎯 Accurate tuning within ±5 cents
-- 🎵 Musical note display with octave indication
-- 📊 Visual tuning indicator with sharp/flat zones
-- 🌊 Live waveform visualization
-- ⚙️ Adjustable settings (reference frequency, sensitivity)
-- 📱 Responsive design - works on desktop and mobile
-- 🌐 No backend required - pure client-side processing
-- 🚀 No external dependencies - pure JavaScript!
+-  Real-time pitch detection with <30ms latency
+-  Accurate tuning within ±5 cents
+-  Musical note display with octave indication
+-  Visual tuning indicator with sharp/flat zones
+-  Live waveform visualization
+-  Adjustable settings (reference frequency, sensitivity)
+-  Responsive design - works on desktop and mobile
+-  No backend required - pure client-side processing
+-  No external dependencies - pure JavaScript!
 
 ## Quick Start
 
@@ -44,10 +44,10 @@ Then navigate to `http://localhost:8000`
 
 ## Browser Support
 
-- ✅ Chrome 60+
-- ✅ Firefox 55+
-- ✅ Safari 11+
-- ✅ Edge 79+
+-  Chrome 60+
+-  Firefox 55+
+-  Safari 11+
+-  Edge 79+
 
 ## Files
 
