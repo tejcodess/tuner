@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Real-time pitch detection tuner for voice and instruments using advanced signal processing">
+    <title>Real-Time Pitch Tuner | Professional Audio Tuning</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Pitch Tuner</h1>
+            <p class="subtitle">Real-time pitch detection using autocorrelation algorithm</p>
+        </header>
+
+        <main>
+            <!-- Status Indicator -->
+            <div class="status-bar">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="statusText">Ready</span>
+                </div>
+            </div>
+
+            <!-- Main Display -->
+            <div class="display-container">
+                <!-- Note Display -->
+                <div class="note-display">
+                    <div class="note-name" id="noteName">--</div>
+                    <div class="octave-indicator" id="octaveIndicator"></div>
+                </div>
+
+                <!-- Frequency Display -->
+                <div class="frequency-display">
+                    <span class="frequency-value" id="frequencyValue">---</span>
+                    <span class="frequency-unit">Hz</span>
+                </div>
+
+                <!-- Cents Display -->
+                <div class="cents-display">
+                    <span class="cents-value" id="centsValue">0</span>
+                    <span class="cents-unit">cents</span>
+                </div>
+            </div>
+
+            <!-- Tuning Indicator -->
+            <div class="tuning-container">
+                <div class="tuning-scale">
+                    <div class="scale-marker" style="left: 0%"><span>-50</span></div>
+                    <div class="scale-marker" style="left: 25%"><span>-25</span></div>
+                    <div class="scale-marker center" style="left: 50%"><span>0</span></div>
+                    <div class="scale-marker" style="left: 75%"><span>+25</span></div>
+                    <div class="scale-marker" style="left: 100%"><span>+50</span></div>
+                </div>
+                <div class="tuning-bar">
+                    <div class="tuning-zones">
+                        <div class="zone flat"></div>
+                        <div class="zone in-tune"></div>
+                        <div class="zone sharp"></div>
+                    </div>
+                    <div class="tuning-needle" id="tuningNeedle">
+                        <div class="needle-line"></div>
+                        <div class="needle-tip"></div>
+                    </div>
+                </div>
+                <div class="tuning-label">
+                    <span class="label-flat">FLAT</span>
+                    <span class="label-center">IN TUNE</span>
+                    <span class="label-sharp">SHARP</span>
+                </div>
+            </div>
+
+            <!-- Waveform Visualization -->
+            <div class="waveform-container">
+                <canvas id="waveformCanvas" width="800" height="120"></canvas>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="startButton" class="btn btn-primary">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                    </svg>
+                    Start Tuner
+                </button>
+                <button id="stopButton" class="btn btn-secondary" disabled>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <rect x="9" y="9" width="6" height="6"></rect>
+                    </svg>
+                    Stop Tuner
+                </button>
+            </div>
+
+            <!-- Settings -->
+            <div class="settings">
+                <div class="setting-item">
+                    <label for="referenceFreq">Reference A4 (Hz):</label>
+                    <input type="number" id="referenceFreq" value="440" min="430" max="450" step="1">
+                </div>
+                <div class="setting-item">
+                    <label for="sensitivity">Sensitivity:</label>
+                    <input type="range" id="sensitivity" min="0.01" max="0.3" step="0.01" value="0.1">
+                    <span id="sensitivityValue">0.10</span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Using autocorrelation algorithm for accurate pitch detection • Works with voice and instruments</p>
+        </footer>
+    </div>
+
+    <!-- Pure JavaScript - No External Libraries! -->
+    <script src="tuner.js"></script>
+</body>
+
+</html>

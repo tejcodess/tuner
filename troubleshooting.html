@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting - Pitch Tuner</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #6366f1;
+            border-bottom: 3px solid #6366f1;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 30px;
+        }
+
+        .solution {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #10b981;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left-color: #f59e0b;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .error {
+            background: #fee;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        ol,
+        ul {
+            margin-left: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #6366f1;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .btn:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔧 Pitch Tuner Troubleshooting Guide</h1>
+
+    <div class="warning">
+        <strong>⚠️ Most Common Issue:</strong> Accessing via the wrong URL!<br>
+        <strong>✅ Use:</strong> <code>http://localhost:8000</code><br>
+        <strong>❌ Don't use:</strong> <code>http://127.0.0.1:5500</code> (Live Server)
+    </div>
+
+    <h2>🚀 Quick Start (Recommended Method)</h2>
+    <div class="solution">
+        <ol>
+            <li>Close VS Code Live Server if it's running</li>
+            <li>Double-click <code>start.bat</code> in the project folder</li>
+            <li>Open your browser and go to <code>http://localhost:8000</code></li>
+            <li>Click "Start Tuner" and allow microphone access</li>
+        </ol>
+    </div>
+
+    <h2>❌ Error: "Could not access microphone"</h2>
+
+    <h3>Solution 1: Check Your URL</h3>
+    <div class="solution">
+        <p><strong>Problem:</strong> You're accessing via <code>127.0.0.1</code> instead of <code>localhost</code></p>
+        <p><strong>Fix:</strong></p>
+        <ol>
+            <li>Stop any running servers (Live Server, etc.)</li>
+            <li>Run <code>start.bat</code> from the project folder</li>
+            <li>Access via <code>http://localhost:8000</code></li>
+        </ol>
+    </div>
+
+    <h3>Solution 2: Grant Microphone Permission</h3>
+    <div class="solution">
+        <p><strong>In Chrome/Edge:</strong></p>
+        <ol>
+            <li>Look for the 🎤 or 🔒 icon in the address bar</li>
+            <li>Click it and select "Allow" for microphone</li>
+            <li>Refresh the page</li>
+        </ol>
+        <p><strong>In Firefox:</strong></p>
+        <ol>
+            <li>Click the 🔒 icon in the address bar</li>
+            <li>Find "Use the Microphone" and set to "Allow"</li>
+            <li>Refresh the page</li>
+        </ol>
+    </div>
+
+    <h3>Solution 3: Check Microphone Settings</h3>
+    <div class="solution">
+        <p><strong>Windows Settings:</strong></p>
+        <ol>
+            <li>Open Settings → Privacy → Microphone</li>
+            <li>Ensure "Allow apps to access your microphone" is ON</li>
+            <li>Ensure "Allow desktop apps to access your microphone" is ON</li>
+            <li>Check if your browser is allowed</li>
+        </ol>
+    </div>
+
+    <h3>Solution 4: Microphone In Use</h3>
+    <div class="solution">
+        <p>If another app is using your microphone:</p>
+        <ul>
+            <li>Close Zoom, Teams, Discord, or other voice apps</li>
+            <li>Close other browser tabs using the microphone</li>
+            <li>Restart your browser</li>
+        </ul>
+    </div>
+
+    <h2>🌐 Browser-Specific Issues</h2>
+
+    <h3>Chrome/Edge</h3>
+    <div class="solution">
+        <p><strong>Reset site permissions:</strong></p>
+        <ol>
+            <li>Go to <code>chrome://settings/content/microphone</code></li>
+            <li>Find localhost in the blocked list</li>
+            <li>Remove it and try again</li>
+        </ol>
+    </div>
+
+    <h3>Firefox</h3>
+    <div class="solution">
+        <p><strong>Check permissions:</strong></p>
+        <ol>
+            <li>Go to <code>about:preferences#privacy</code></li>
+            <li>Scroll to Permissions → Microphone</li>
+            <li>Click "Settings" and ensure localhost is allowed</li>
+        </ol>
+    </div>
+
+    <h2>🔍 Advanced Debugging</h2>
+
+    <h3>Check Browser Console</h3>
+    <div class="solution">
+        <ol>
+            <li>Press <code>F12</code> to open Developer Tools</li>
+            <li>Click the "Console" tab</li>
+            <li>Look for error messages (red text)</li>
+            <li>The error will tell you exactly what's wrong</li>
+        </ol>
+        <p><strong>Common console messages:</strong></p>
+        <ul>
+            <li><code>NotAllowedError</code> → Permission denied, check browser settings</li>
+            <li><code>NotFoundError</code> → No microphone detected</li>
+            <li><code>NotReadableError</code> → Microphone in use by another app</li>
+        </ul>
+    </div>
+
+    <h2>✅ Verification Steps</h2>
+    <div class="solution">
+        <p>After opening the tuner, check the console (F12) for these messages:</p>
+        <ul>
+            <li>✅ <code>🎵 Pitch Tuner initialized</code></li>
+            <li>✅ <code>📍 Current URL: http://localhost:8000</code></li>
+            <li>✅ <code>🔒 Secure context: true</code></li>
+        </ul>
+        <p>If you see <code>Secure context: false</code>, you need to change your URL!</p>
+    </div>
+
+    <h2>🆘 Still Not Working?</h2>
+    <div class="error">
+        <p><strong>Try these steps in order:</strong></p>
+        <ol>
+            <li>Close ALL browser windows</li>
+            <li>Stop all servers (Live Server, Python server, etc.)</li>
+            <li>Run <code>start.bat</code> from the project folder</li>
+            <li>Open a NEW browser window</li>
+            <li>Go to <code>http://localhost:8000</code> (type it manually)</li>
+            <li>Click "Start Tuner"</li>
+            <li>Click "Allow" when prompted for microphone access</li>
+        </ol>
+    </div>
+
+    <h2>📝 Alternative Methods</h2>
+
+    <h3>Method 1: Direct File Access</h3>
+    <div class="solution">
+        <p>Simply double-click <code>index.html</code> to open it directly in your browser.</p>
+        <p><strong>Note:</strong> Some browsers may still require localhost for microphone access.</p>
+    </div>
+
+    <h3>Method 2: Python Server</h3>
+    <div class="solution">
+        <p>Open PowerShell in the project folder and run:</p>
+        <code>python -m http.server 8000</code>
+        <p>Then access: <code>http://localhost:8000</code></p>
+    </div>
+
+    <h3>Method 3: Node.js Server</h3>
+    <div class="solution">
+        <p>If you have Node.js installed:</p>
+        <code>npx http-server -p 8000</code>
+        <p>Then access: <code>http://localhost:8000</code></p>
+    </div>
+
+    <hr>
+
+    <a href="index.html" class="btn">← Back to Tuner</a>
+
+    <p style="margin-top: 40px; color: #666; font-size: 0.9em;">
+        <strong>Still having issues?</strong> Check the browser console (F12) for detailed error messages.
+    </p>
+</body>
+
+</html>
